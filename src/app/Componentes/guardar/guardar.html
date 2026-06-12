@@ -1,0 +1,55 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-lignt text-center py4">
+            <h2 class="fw-bold text-secundary m-0">
+                REGISTRO DE PRODUCTOS
+            </h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form>
+                
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">ID:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                    name="id" [(ngModel)]="producto.id" placeholder="Ingresa el id del producto">
+                </div>
+
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">NOMBRE:</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="nombre" [(ngModel)]="producto.nombre" placeholder="Ingresa el nombre del producto">
+                </div>
+
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">AREA:</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="area" [(ngModel)]="producto.area" placeholder="Ingresa el area del producto">
+                </div>
+                                
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">PRECIO:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                    name="precio" [(ngModel)]="producto.precio" placeholder="Ingresa el precio del producto">
+                </div>
+                                
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">STOCK:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                    name="stock" [(ngModel)]="producto.stock" placeholder="Ingresa el stock del producto">
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-lg btn-outline-success shadow-sm px-4" (click)="guardar()">
+                        <i class="bi bi-check-circle me-2"></i>GUARDAR
+                    </button>
+                                        
+                    <button class="btn btn-lg btn-outline-secondary shadow-sm px-4" (click)="cancelar()">
+                        <i class="bi bi-x-circle me-2"></i>Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

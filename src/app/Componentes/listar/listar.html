@@ -1,0 +1,71 @@
+<div class="container py">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header text-center bg-light py-4">
+            <h2 class="fw-bold text-secondary m-0"> LISTA DE PRODUCTOS</h2>
+
+            <div class="d-flex justify-content-center my-4">
+                <div class="input-group input-group-lg w-50 shadow-sm">
+                    <span class="input-group-text bg-info text-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Ingresa el nombre del producto"
+                        [(ngModel)]="producto.nombre" (ngModelChange)="buscarPorNombre($event)"
+                        aria-label="Busqueda por nombre">
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center my-4">
+                <div class="input-group input-group-lg w-50 shadow-sm">
+                    <span class="input-group-text bg-warning text-white">
+                        <i class="bi bi-tags"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Ingresa el area del producto"
+                        [(ngModel)]="producto.area" (ngModelChange)="buscarPorArea($event)"
+                        aria-label="Buscar por area">
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-info">
+                        <tr class="text-center">
+                            <th> ID </th>
+                            <th> NOMBRE </th>
+                            <th> AREA </th>
+                            <th> PRECIO </th>
+                            <th> STOCK </th>
+                            <th> ACCIONES </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (producto of productos; track producto.id) {
+                        <tr class="text-center">
+                            <td> {{producto.id}} </td>
+                            <td class="fw-semibold"> {{producto.nombre}} </td>
+                            <td> {{producto.area}} </td>
+                            <td> {{producto.precio | currency: 'MXN':'symbol':'1.2-2'}} </td>
+                            <td> {{producto.stock}} </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-3">
+                                    <button class="btn btn-lg btn-outline-warning shadow-sm" (click)="editar(producto)">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+
+                                    <button class="btn btn-lg btn-outline-danger shadow-sm mx-2"
+                                        (click)="eliminar(producto)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        }@empty {
+                        <td class="text-center text-muted py-4" colspan="6"> No existen productos registrados.</td>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

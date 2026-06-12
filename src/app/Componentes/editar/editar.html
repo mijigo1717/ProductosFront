@@ -1,0 +1,55 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-lignt text-center py4">
+            <h2 class="fw-bold text-secundary m-0">
+                EDICION DE PRODUCTOS
+            </h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form>
+                
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">ID:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                    name="id" [(ngModel)]="producto.id" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">NOMBRE:</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="nombre" [(ngModel)]="producto.nombre" >
+                </div>
+
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">AREA:</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                    name="area" [(ngModel)]="producto.area" >
+                </div>
+                                
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">PRECIO:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                    name="precio" [(ngModel)]="producto.precio" >
+                </div>
+                                
+                <div class="mb-3">
+                    <label for="id" class="form-label fw-semibold">STOCK:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                    name="stock" [(ngModel)]="producto.stock" >
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button class="btn btn-lg btn-outline-warning shadow-sm px-4" (click)="editar()">
+                        <i class="bi bi-check-circle me-2"></i>EDITAR
+                    </button>
+                                        
+                    <button class="btn btn-lg btn-outline-secondary shadow-sm px-4" (click)="cancelar()">
+                        <i class="bi bi-x-circle me-2"></i>Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +9,20 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('CRUDProductos');
+
+  constructor(private router: Router){}
+
+  listar(){
+    this.router.navigate(['listar'])
+  }
+
+    guardar(){
+    this.router.navigate(['guardar'])
+  }
+
+    editar(){
+    this.router.navigate(['editar'])
+  }
+
+
 }
